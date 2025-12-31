@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Planner App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #4CAF50;
+        }
+        .quote {
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 20px;
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .habit-tracker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .habit-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weekly Planner App</h1>
+        <div class="quote" id="quote">"Small steps lead to big changes."</div>
+        
+        <h2>Weekly Goals</h2>
+        <ul id="goals-list">
+            <li><input type="text" placeholder="Goal 1: e.g., Exercise 4x this week" id="goal1"></li>
+            <li><input type="text" placeholder="Goal 2: e.g., Read 50 pages" id="goal2"></li>
+            <li><input type="text" placeholder="Goal 3: e.g., Meal prep lunches" id="goal3"></li>
+            <li><input type="text" placeholder="Goal 4: e.g., Call family twice" id="goal4"></li>
+        </ul>
+        
+        <h2>Daily Schedule & Tasks</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Morning (6AM-12PM)</th>
+                    <th>Afternoon (12PM-6PM)</th>
+                    <th>Evening (6PM-10PM)</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monday</td>
+                    <td><input type="text" placeholder="e.g., Workout, Breakfast"></td>
+                    <td><input type="text" placeholder="e.g., Work meetings"></td>
+                    <td><input type="text" placeholder="e.g., Dinner, Relax"></td>
+                    <td><input type="text" placeholder="Reflections"></td>
+                </tr>
+                <tr>
+                    <td>Tuesday</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Wednesday</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Thursday</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Friday</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Saturday</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>Sunday</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>Habit Tracker</h2>
+        <div class="habit-tracker">
+            <div class="habit-item">
+                <label>Hydration:</label>
+                <input type="checkbox" id="hyd-mon"> Mon
+                <input type="checkbox" id="hyd-tue"> Tue
+                <input type="checkbox" id="hyd-wed"> Wed
+                <input type="checkbox" id="hyd-thu"> Thu
+                <input type="checkbox" id="hyd-fri"> Fri
+                <input type="checkbox" id="hyd-sat"> Sat
+                <input type="checkbox" id="hyd-sun"> Sun
+            </div>
+            <div class="habit-item">
+                <label>Sleep (8+ hrs):</label>
+                <input type="checkbox" id="sleep-mon"> Mon
+                <input type="checkbox" id="sleep-tue"> Tue
+                <input type="checkbox" id="sleep-wed"> Wed
+                <input type="checkbox" id="sleep-thu"> Thu
+                <input type="checkbox" id="sleep-fri"> Fri
+                <input type="checkbox" id="sleep-sat"> Sat
+                <input type="checkbox" id="sleep-sun"> Sun
+            </div>
+            <div class="habit-item">
+                <label>Mindfulness:</label>
+                <input type="checkbox" id="mind-mon"> Mon
+                <input type="checkbox" id="mind-tue"> Tue
+                <input type="checkbox" id="mind-wed"> Wed
+                <input type="checkbox" id="mind-thu"> Thu
+                <input type="checkbox" id="mind-fri"> Fri
+                <input type="checkbox" id="mind-sat"> Sat
+                <input type="checkbox" id="mind-sun"> Sun
+            </div>
+            <div class="habit-item">
+                <label>Healthy Eating:</label>
+                <input type="checkbox" id="eat-mon"> Mon
+                <input type="checkbox" id="eat-tue"> Tue
+                <input type="checkbox" id="eat-wed"> Wed
+                <input type="checkbox" id="eat-thu"> Thu
+                <input type="checkbox" id="eat-fri"> Fri
+                <input type="checkbox" id="eat-sat"> Sat
+                <input type="checkbox" id="eat-sun"> Sun
+            </div>
+        </div>
+        
+        <h2>Weekly Review & Notes</h2>
+        <p><strong>Wins:</strong></p>
+        <textarea id="wins" placeholder="List 3 things that went well"></textarea>
+        <p><strong>Challenges:</strong></p>
+        <textarea id="challenges" placeholder="List 2 obstacles and how to overcome them"></textarea>
+        <p><strong>Next Week's Focus:</strong></p>
+        <textarea id="focus" placeholder="e.g., Prioritize self-care"></textarea>
+        <p><strong>Random Notes:</strong></p>
+        <textarea id="notes" placeholder="Ideas, reminders, gratitude"></textarea>
+        
+        <button onclick="saveData()">Save Progress</button>
+        <button onclick="loadData()">Load Saved Data</button>
+        <button onclick="clearData()">Clear All</button>
+    </div>
+
+    <script>
+        // Function to save data to localStorage
+        function saveData() {
+            const goals = [];
+            for (let i = 1; i <= 4; i++) {
+                goals.push(document.getElementById(`goal${i}`).value);
+            }
+            localStorage.setItem('goals', JSON.stringify(goals));
+            
+            // Save habit checkboxes
+            const habits = {};
+            const habitIds = ['hyd', 'sleep', 'mind', 'eat'];
+            habitIds.forEach(habit => {
+                habits[habit] = {};
+                ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].forEach(day => {
+                    habits[habit][day] = document.getElementById(`${habit}-${day}`).checked;
+                });
+            });
+            localStorage.setItem('habits', JSON.stringify(habits));
+            
+            // Save text areas
+            localStorage.setItem('wins', document.getElementById('wins').value);
+            localStorage.setItem('challenges', document.getElementById('challenges').value);
+            localStorage.setItem('focus', document.getElementById('focus').value);
+            localStorage.setItem('notes', document.getElementById('notes').value);
+            
+            alert('Progress saved!');
+        }
+        
+        // Function to load data from localStorage
+        function loadData() {
+            const goals = JSON.parse(localStorage.getItem('goals') || '[]');
+            goals.forEach((goal, i) => {
+                if (document.getElementById(`goal${i+1}`)) {
+                    document.getElementById(`goal${i+1}`).value = goal;
+                }
+            });
+            
+            const habits = JSON.parse(localStorage.getItem('habits') || '{}');
+            Object.keys(habits).forEach(habit => {
